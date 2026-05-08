@@ -1,0 +1,275 @@
+# =============================================================================
+# water-quality-platform — .gitignore
+# Covers: Python backend, React frontend, data files, secrets, editors
+# =============================================================================
+
+
+# =============================================================================
+# SECRETS & CREDENTIALS — never commit these
+# =============================================================================
+.env
+.env.*
+!.env.example          # allow the example template
+
+*.pem
+*.key
+*.p12
+*.pfx
+credentials/
+secrets/
+config/secrets.yaml
+config/secrets.yml
+service_account*.json
+gcp_credentials*.json
+*_credentials.json
+
+
+# =============================================================================
+# DATA FILES — real client data must never be committed
+# =============================================================================
+
+# Real / client data directories
+data/real/
+data/client/
+data/raw/
+data/proprietary/
+
+# Common geospatial and scientific data formats
+*.csv
+*.tsv
+*.geojson
+*.geotiff
+*.tif
+*.tiff
+*.nc                   # NetCDF (climate model outputs e.g. UKCP18)
+*.grib
+*.grib2
+*.hdf5
+*.h5
+*.parquet
+*.feather
+*.pickle
+*.pkl
+*.npy
+*.npz
+
+# Allow synthetic/sample data explicitly committed
+# (override the *.csv rule above for specific files)
+!data/synthetic/**
+!**/data/synthetic/**
+
+# Database files
+*.db
+*.sqlite
+*.sqlite3
+*.accdb               # Access database (FIS.accdb type)
+*.mdb
+
+
+# =============================================================================
+# PYTHON
+# =============================================================================
+
+# Byte-compiled / optimised / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+.python-version
+
+# Distribution / packaging
+dist/
+build/
+*.egg-info/
+*.egg
+MANIFEST
+.eggs/
+
+# uv
+.uv/
+uv.lock               # commit uv.lock if you want reproducible installs
+                      # remove this line if you want to pin dependencies
+
+# pip
+pip-log.txt
+pip-delete-this-directory.txt
+
+# PyInstaller
+*.spec
+
+# Unit test / coverage
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+*.cover
+.hypothesis/
+nosetests.xml
+test-results/
+junit*.xml
+
+# mypy / pyright / ruff
+.mypy_cache/
+.dmypy.json
+dmypy.json
+.pyright/
+.ruff_cache/
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb               # notebooks contain outputs which can include data
+                      # remove this line if you want to commit clean notebooks
+!notebooks/*.ipynb    # allow notebooks in the notebooks/ folder explicitly
+
+# Profiling
+*.prof
+*.lprof
+
+# Logs
+*.log
+logs/
+
+
+# =============================================================================
+# NODE / REACT FRONTEND
+# =============================================================================
+
+node_modules/
+.npm/
+.yarn/
+.pnp.*
+.yarn-integrity
+
+# Build output
+frontend/dist/
+frontend/build/
+apps/dashboard/dist/
+apps/dashboard/build/
+
+# Vite
+.vite/
+
+# Next.js (if used later)
+.next/
+out/
+
+# Storybook
+storybook-static/
+
+# Test coverage
+frontend/coverage/
+
+# Misc
+.DS_Store
+Thumbs.db
+
+
+# =============================================================================
+# EDITORS & IDEs
+# =============================================================================
+
+# VS Code
+.vscode/
+!.vscode/extensions.json    # allow recommended extensions list
+!.vscode/settings.json      # allow shared project settings (no secrets)
+
+# JetBrains (PyCharm, WebStorm, etc.)
+.idea/
+*.iml
+*.iws
+*.ipr
+
+# Vim / Neovim
+*.swp
+*.swo
+*~
+.netrwhist
+
+# Emacs
+*#
+.\#*
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+.fseventsd
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# Linux
+.directory
+
+
+# =============================================================================
+# DEPLOYMENT & CLOUD
+# =============================================================================
+
+# Render
+.render/
+
+# Docker
+.dockerignore           # keep this comment — the file itself should be committed
+
+# Google Cloud / GEE credentials
+.gcloud/
+application_default_credentials.json
+
+# Terraform (if used for infra)
+*.tfstate
+*.tfstate.*
+.terraform/
+.terraform.lock.hcl
+
+
+# =============================================================================
+# DOCUMENTATION BUILDS
+# =============================================================================
+
+docs/_build/
+docs/site/
+site/
+
+
+# =============================================================================
+# TEMPORARY & MISC
+# =============================================================================
+
+tmp/
+temp/
+.tmp/
+scratch/
+sandbox/
+
+# OS temp files
+*.tmp
+*.temp
+*.bak
+*.orig
+*.swp
+
+# Large binary outputs
+*.zip
+*.tar.gz
+*.tar
+*.7z
+*.rar
+
+# Model artefacts / outputs (generated, not source)
+outputs/
+results/
+*.report.json
